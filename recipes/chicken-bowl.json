@@ -1,0 +1,26 @@
+{
+  "id": "chicken-bowl",
+  "name": "Sheet-Pan Chicken, Roast Veg & Rice Bowls",
+  "servings": 10,
+  "ingredients": [
+    { "item": "chicken thigh fillets", "qty": 1800, "unit": "g", "aisle": "meat" },
+    { "item": "olive oil", "qty": 60, "unit": "ml", "aisle": "pantry" },
+    { "item": "smoked paprika", "qty": 6, "unit": "tsp", "aisle": "spices" },
+    { "item": "ground cumin", "qty": 2, "unit": "tsp", "aisle": "spices" },
+    { "item": "salt", "qty": 2, "unit": "tsp", "aisle": "spices" },
+    { "item": "black pepper", "qty": 1, "unit": "tsp", "aisle": "spices" },
+    { "item": "broccoli", "qty": 3, "unit": "whole", "aisle": "produce" },
+    { "item": "capsicum", "qty": 4, "unit": "whole", "aisle": "produce" },
+    { "item": "sweet potato", "qty": 3, "unit": "whole", "aisle": "produce" },
+    { "item": "long-grain rice", "qty": 750, "unit": "g", "aisle": "pantry" },
+    { "item": "lemon", "qty": 2, "unit": "whole", "aisle": "produce" }
+  ],
+  "instructions": [
+    { "id": "chop", "phase": "prep", "batch": "chop-veg", "text": "Cut brocoli into florets, slice capsicums and cube sweet potatoes", "mins": 15, "active": true }
+    { "id": "season", "phase": "prep", "text": "Toss chicken with oil, paprika, cumin, salt and pepper", "mins": 5, "active": true },
+    { "id": "roast", "phase": "cook", "resource": "oven", "after": ["chop", "season"], "text": "Roast chicken and veg at 220°C (200°C fan-forced) until chicken reaches 74°C", "mins": 30, "active": false },
+    { "id": "rice", "phase": "cook", "resource": "hob", "text": "Simmer rice in 1.5 L water, covered, 15 min, then rest 10 min", "mins": 25, "active": false },
+    { "id": "cool", "phase": "cool", "text": "Slice chicken, spread everything on trays to cool", "mins": 30, "active": false },
+    { "id": "portion", "phase": "portion", "text": "Divide into 10 containers, 4 freezer-safe", "mins": 15, "active": true }
+  ]
+}
