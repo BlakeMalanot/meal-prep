@@ -1,0 +1,237 @@
+/* ==========================================================================
+   meal-prep: starter stylesheet
+   Sections: 1 Variables · 2 Base · 3 Typography · 4 Lists · 5 Tables
+             6 Form controls · 7 Utilities · 8 Print
+   Change the look from section 1: colours, font and spacing live there.
+   ========================================================================== */
+
+/* 1. Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* colour */
+  --bg: #f6f7f6;
+  --text: #1d2421;
+  --muted: #5d6762;
+  --line: #dde2df;
+  --accent: #2d6a4f;
+  --accent-text: #ffffff; /* text on top of an accent-coloured button */
+
+  /* type */
+  --font:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* space and shape */
+  --measure: 46rem; /* maximum width of the page content */
+  --gap: 1rem; /* base spacing unit */
+  --radius: 4px;
+
+  color-scheme: light dark; /* lets the browser style scrollbars and inputs to match */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141816;
+    --text: #e6ebe8;
+    --muted: #98a39d;
+    --line: #2c3430;
+    --accent: #6fbf94;
+    --accent-text: #0f1512;
+  }
+}
+
+/* 2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  color: var(--text);
+  font: 1rem/1.6 var(--font);
+}
+
+/* 3. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  margin: 0 0 1.5rem;
+}
+h2 {
+  font-size: 1.4rem;
+  margin: 2.5rem 0 0.75rem;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 var(--gap);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+/* 4. Lists
+   -------------------------------------------------------------------------- */
+ul,
+ol {
+  margin: 0 0 var(--gap);
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+li::marker {
+  color: var(--muted);
+}
+
+/* 5. Tables
+   Numbers line up with tabular figures. Columns 2 and up are centred;
+   change `center` to `right` below if you prefer right-aligned numbers.
+   -------------------------------------------------------------------------- */
+table {
+  width: 100%;
+  margin: 0 0 var(--gap);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--text);
+}
+
+th:nth-child(n + 2),
+td:nth-child(n + 2) {
+  text-align: center;
+}
+
+/* 6. Form controls (for the recipe picker)
+   -------------------------------------------------------------------------- */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 7. Utilities
+   -------------------------------------------------------------------------- */
+.muted {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 8. Print (shopping list and cook plan on paper)
+   -------------------------------------------------------------------------- */
+@media print {
+  html {
+    background: #fff;
+  }
+  body {
+    max-width: none;
+    padding: 0;
+    color: #000;
+  }
+  a {
+    color: inherit;
+  }
+  button,
+  input[type="checkbox"] {
+    display: none;
+  }
+  th {
+    color: #000;
+  }
+}
